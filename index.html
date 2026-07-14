@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Boxer</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #111111;
+            color: #ffffff;
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+        }
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 600px;
+            width: 100%;
+        }
+        .boxer-title {
+            font-size: 3rem;
+            color: #ffcc00;
+            text-shadow: 3px 3px #e60000;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+        .glove {
+            font-size: 5.5rem;
+            margin-bottom: 30px;
+            display: inline-block;
+            animation: punch 0.4s infinite alternate ease-in-out;
+        }
+        @keyframes punch {
+            0% { transform: scale(1) rotate(-15deg); }
+            100% { transform: scale(1.25) rotate(15deg); }
+        }
+        .punch-btn {
+            background-color: #e60000;
+            color: white;
+            border: 4px solid #ffffff;
+            padding: 15px 45px;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 12px;
+            box-shadow: 0 6px #990000;
+            display: inline-block;
+            font-family: 'Impact', sans-serif;
+            margin-bottom: 20px;
+        }
+        .punch-btn:active {
+            box-shadow: 0 0px #990000;
+            transform: translateY(6px);
+        }
+        
+        /* Surprise Content Area (Hidden by default) */
+        .surprise-portion {
+            display: none;
+            margin-top: 25px;
+            animation: popUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes popUp {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Cake & Gift Styling */
+        .items-row {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            font-size: 6.5rem;
+            margin-bottom: 25px;
+        }
+        .gift-container {
+            display: inline-block;
+            position: relative;
+        }
+        .noodles-emoticon {
+            font-size: 3.5rem;
+            position: absolute;
+            top: -25px;
+            right: -15px;
+            animation: float 2s infinite ease-in-out;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Islamic Dua Card */
+        .dua-card {
+            font-family: 'Arial', sans-serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #dddddd;
+            background: rgba(255, 215, 0, 0.08);
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px dashed #ffcc00;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        .dua-title {
+            color: #ffcc00;
+            font-weight: bold;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-family: 'Impact', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        /* Custom Confetti Elements */
+        .confetti-piece {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            top: -20px;
+            border-radius: 3px;
+            opacity: 0;
+            z-index: 5;
+        }
+        @keyframes fall {
+            0% { top: -20px; transform: translateX(0) rotate(0deg); opacity: 1; }
+            100% { top: 100vh; transform: translateX(100px) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="confetti-wrapper"></div>
+
+    <div class="container">
+        <div class="boxer-title">HAPPY BIRTHDAY BOXER</div>
+        <div>
+            <div class="glove">🥊</div>
+        </div>
+        <button class="punch-btn" onclick="celebrate()">Hit Me!</button>
+        
+        <!-- Surprise Portion: Cake, Gift with Noodles & Islamic Dua -->
+        <div class="surprise-portion" id="surprisePortion">
+            <div class="items-row">
+                <div class="cake">🎂</div>
+                <div class="gift-container">
+                    <span>🎁</span>
+                    <span class="noodles-emoticon">🍜</span>
+                </div>
+            </div>
+            
+            <div class="dua-card">
+                <div class="dua-title">✨ Islamic Dua For You ✨</div>
+                <p>"May Allah (SWT) bless you with a long, healthy, and successful life. May He grant you immense strength, protect you from all harm, and crown you with victory in every ring of life. May all your prayers be answered. Ameen!" 🤲🏽🕋</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function celebrate() {
+            // 1. Poora surprise portion aik sath show karein
+            document.getElementById("surprisePortion").style.display = "block";
+            
+            // 2. Confetti shower trigger karein
+            const wrapper = document.getElementById('confetti-wrapper');
+            const colors = ['#ffcc00', '#e60000', '#00ccff', '#ff00ff', '#00ffcc', '#ffffff'];
+            
+            for (let i = 0; i < 85; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + 'vw';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.width = Math.random() * 8 + 8 + 'px';
+                piece.style.height = Math.random() * 15 + 10 + 'px';
+                
+                const duration = Math.random() * 2 + 1.5;
+                piece.style.animation = `fall ${duration}s linear forwards`;
+                piece.style.animationDelay = Math.random() * 0.3 + 's';
+                
+                wrapper.appendChild(piece);
+                setTimeout(() => { piece.remove(); }, (duration + 0.5) * 1000);
+            }
+
+            // Screen ko smoothly niche scroll karein taake dua bhee poori dikhe
+            document.getElementById("surprisePortion").scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>
